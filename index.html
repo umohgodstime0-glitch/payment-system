@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBolt | Payments & Rewards</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f3ff;
+            --secondary: #9d4edd;
+            --accent: #ff00e6;
+            --danger: #ff0055;
+            --warning: #ffcc00;
+            --success: #00ff66;
+            --bg-dark: #0a0a15;
+            --bg-darker: #050510;
+            --bg-card: rgba(16, 16, 32, 0.7);
+            --text: #ffffff;
+            --text-dim: #a0a0c0;
+            --glow-primary: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.5), 0 0 30px rgba(0, 243, 255, 0.3);
+            --glow-secondary: 0 0 10px rgba(157, 78, 221, 0.7), 0 0 20px rgba(157, 78, 221, 0.5), 0 0 30px rgba(157, 78, 221, 0.3);
+            --glow-accent: 0 0 10px rgba(255, 0, 230, 0.7), 0 0 20px rgba(255, 0, 230, 0.5), 0 0 30px rgba(255, 0, 230, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Exo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(157, 78, 221, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(255, 0, 230, 0.03) 0%, transparent 30%);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background-color: rgba(10, 10, 20, 0.8);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: var(--glow-primary);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glow-primary);
+            animation: pulse 3s infinite alternate;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glow-primary);
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: rgba(16, 16, 32, 0.8);
+            border-right: 1px solid rgba(0, 243, 255, 0.2);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-title {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-item:hover {
+            background: rgba(0, 243, 255, 0.1);
+        }
+
+        .sidebar-item.active {
+            background: rgba(0, 243, 255, 0.15);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .sidebar-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 243, 255, 0.1);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), var(--glow-primary);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .card-content {
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        /* Subscription Status */
+        .subscription-status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-active {
+            background: rgba(0, 255, 102, 0.2);
+            color: var(--success);
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .status-expired {
+            background: rgba(255, 0, 85, 0.2);
+            color: var(--danger);
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+        }
+
+        /* Plans Grid */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .plan-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), var(--glow-primary);
+            border-color: var(--primary);
+        }
+
+        .plan-card.popular {
+            border: 2px solid var(--accent);
+            box-shadow: var(--glow-accent);
+        }
+
+        .plan-card.popular::before {
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .plan-period {
+            font-size: 1rem;
+            color: var(--text-dim);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        /* Wallet Section */
+        .wallet-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .wallet-balance {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+            text-shadow: var(--glow-primary);
+            animation: glow 2s infinite alternate;
+        }
+
+        .top-up-form {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .amount-input {
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1.2rem;
+            width: 200px;
+            text-align: center;
+        }
+
+        .amount-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        /* Coin Animation */
+        .coin {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--warning), #ff9500);
+            border-radius: 50%;
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coin::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        /* Rewards Store */
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .reward-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reward-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .reward-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), var(--glow-primary);
+        }
+
+        .reward-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(0, 243, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .reward-cost {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--warning);
+            margin: 0.5rem 0;
+        }
+
+        /* Transaction History */
+        .transaction-list {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-details {
+            flex: 1;
+        }
+
+        .transaction-amount {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .amount-positive {
+            color: var(--success);
+        }
+
+        .amount-negative {
+            color: var(--danger);
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        .toggle-input:checked + .toggle-slider {
+            background-color: var(--primary);
+        }
+
+        .toggle-input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Badges */
+        .badges-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: var(--glow-primary);
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            transform: scale(1.1);
+        }
+
+        .badge-locked {
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: none;
+        }
+
+        .badge-locked::after {
+            content: '🔒';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+        }
+
+        /* Spin Wheel */
+        .spin-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .wheel {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                var(--primary) 0deg 60deg,
+                var(--secondary) 60deg 120deg,
+                var(--accent) 120deg 180deg,
+                var(--success) 180deg 240deg,
+                var(--warning) 240deg 300deg,
+                var(--danger) 300deg 360deg
+            );
+            margin: 2rem auto;
+            position: relative;
+            transition: transform 3s cubic-bezier(0.2, 0.8, 0.3, 1);
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--danger);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            z-index: 10;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: var(--glow-primary);
+            position: relative;
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .pin-input {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .pin-digit {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            color: var(--text);
+            font-size: 1.5rem;
+            text-align: center;
+            outline: none;
+        }
+
+        .pin-digit:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            top: -10px;
+            z-index: 1000;
+            opacity: 0;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 243, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 243, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 243, 255, 0);
+            }
+        }
+
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 5px rgba(0, 243, 255, 0.7);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(0, 243, 255, 0.9), 0 0 30px rgba(0, 243, 255, 0.7);
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 200px;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 1rem;
+            }
+            
+            .sidebar-section {
+                margin-bottom: 0;
+                margin-right: 1.5rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .top-up-form {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L13.09 8.26L20 9.27L15 14.14L16.18 21.02L12 17.77L7.82 21.02L9 14.14L4 9.27L10.91 8.26L12 2Z" fill="white"/>
+                </svg>
+            </div>
+            <div class="logo-text">StudyBolt</div>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="#" class="nav-link active" data-page="dashboard">Payments</a>
+            <a href="#" class="nav-link" data-page="subscriptions">Subscriptions</a>
+            <a href="#" class="nav-link" data-page="wallet">Wallet</a>
+            <a href="#" class="nav-link" data-page="rewards">Rewards</a>
+            <a href="#" class="nav-link" data-page="history">History</a>
+        </nav>
+        
+        <div class="user-profile">
+            <div class="avatar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="white"/>
+                </svg>
+            </div>
+            <div>Sarah Johnson</div>
+        </div>
+    </header>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Payments</div>
+                <div class="sidebar-item active" data-page="dashboard">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 4H4C2.89 4 2.01 4.89 2.01 6L2 18C2 19.11 2.89 20 4 20H20C21.11 20 22 19.11 22 18V6C22 4.89 21.11 4 20 4ZM20 18H4V12H20V18ZM20 8H4V6H20V8Z" fill="#00f3ff"/>
+                        </svg>
+                    </div>
+                    <span>Payment Dashboard</span>
+                </div>
+                <div class="sidebar-item" data-page="subscriptions">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 4H4C2.89 4 2.01 4.89 2.01 6L2 18C2 19.11 2.89 20 4 20H20C21.11 20 22 19.11 22 18V6C22 4.89 21.11 4 20 4ZM20 18H4V12H20V18ZM20 8H4V6H20V8Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Subscriptions</span>
+                </div>
+                <div class="sidebar-item" data-page="wallet">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 4H4C2.89 4 2.01 4.89 2.01 6L2 18C2 19.11 2.89 20 4 20H20C21.11 20 22 19.11 22 18V6C22 4.89 21.11 4 20 4ZM20 18H4V12H20V18ZM20 8H4V6H20V8Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Wallet</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">Rewards</div>
+                <div class="sidebar-item" data-page="rewards">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Rewards Store</span>
+                </div>
+                <div class="sidebar-item" data-page="history">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12C2 17.52 6.47 22 11.99 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 11.99 2ZM12 20C7.58 20 4 16.42 4 12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12C20 16.42 16.42 20 12 20Z" fill="#a0a0c0"/>
+                            <path d="M12.5 7H11V13L16.25 16.15L17 14.92L12.5 12.25V7Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Transaction History</span>
+                </div>
+                <div class="sidebar-item" id="spinWheelBtn">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Daily Spin</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">Settings</div>
+                <div class="sidebar-item" id="paymentMethodsBtn">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 4H4C2.89 4 2.01 4.89 2.01 6L2 18C2 19.11 2.89 20 4 20H20C21.11 20 22 19.11 22 18V6C22 4.89 21.11 4 20 4ZM20 18H4V12H20V18ZM20 8H4V6H20V8Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Payment Methods</span>
+                </div>
+                <div class="sidebar-item" id="referralBtn">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 4C16 2.89 16.89 2 18 2C19.11 2 20 2.89 20 4C20 5.11 19.11 6 18 6C16.89 6 16 5.11 16 4ZM20 22V16H16V22H20ZM22 22H24V16H22V22ZM12 4C12 2.89 12.89 2 14 2C15.11 2 16 2.89 16 4C16 5.11 15.11 6 14 6C12.89 6 12 5.11 12 4ZM16 22V16H12V22H16ZM6 4C6 2.89 6.89 2 8 2C9.11 2 10 2.89 10 4C10 5.11 9.11 6 8 6C6.89 6 6 5.11 6 4ZM10 22V16H6V22H10ZM12 22H14V16H12V22Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Referral Program</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Payment Dashboard -->
+            <div class="page active" id="dashboard-page">
+                <div class="content-header">
+                    <h1 class="page-title">Payment Dashboard</h1>
+                    <button class="btn btn-primary" id="downloadInvoiceBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9H15V3H9V9H5L12 16L19 9ZM5 18V20H19V18H5Z" fill="white"/>
+                        </svg>
+                        Download Invoice
+                    </button>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Subscription Status</div>
+                            <div class="subscription-status status-active">ACTIVE</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Current Plan: <strong>Yearly Premium</strong></p>
+                            <p>Expires: <strong id="expirationDate">Dec 15, 2024</strong></p>
+                            <div class="progress-container" style="margin-top: 1rem;">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="subscriptionProgress" style="width: 65%"></div>
+                                </div>
+                                <div class="progress-text">
+                                    <span>65% used</span>
+                                    <span>35% remaining</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                            <button class="btn btn-outline" id="pauseSubscriptionBtn">Pause Subscription</button>
+                            <button class="btn btn-primary" id="renewSubscriptionBtn">Renew Now</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Wallet Balance</div>
+                            <div class="card-value" id="walletBalance">$45.50</div>
+                        </div>
+                        <div class="card-content">
+                            Available for purchases and subscriptions
+                        </div>
+                        <div class="coin">$</div>
+                        <button class="btn btn-primary" style="width: 100%;" data-page="wallet">Add Funds</button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Reward Points</div>
+                            <div class="card-value" id="rewardPoints">1,250</div>
+                        </div>
+                        <div class="card-content">
+                            Available for redeeming rewards
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="rewardProgress" style="width: 62%"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>62% to next milestone</span>
+                                <span>2,000 points</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 1rem;" data-page="rewards">Redeem Rewards</button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Auto-Renew</div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="toggle-input" id="autoRenewToggle" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="card-content">
+                            <p>Automatically renew your subscription when it expires</p>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-dim);">Next renewal: Dec 15, 2024</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Recent Transactions</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="transaction-list">
+                                <div class="transaction-item">
+                                    <div class="transaction-details">
+                                        <div>Yearly Subscription</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-dim);">Oct 15, 2023</div>
+                                    </div>
+                                    <div class="transaction-amount amount-negative">-$99.99</div>
+                                </div>
+                                <div class="transaction-item">
+                                    <div class="transaction-details">
+                                        <div>Wallet Top-up</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-dim);">Sep 28, 2023</div>
+                                    </div>
+                                    <div class="transaction-amount amount-positive">+$50.00</div>
+                                </div>
+                                <div class="transaction-item">
+                                    <div class="transaction-details">
+                                        <div>Reward Redemption</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-dim);">Sep 15, 2023</div>
+                                    </div>
+                                    <div class="transaction-amount amount-negative">-500 pts</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 1rem;" data-page="history">View All Transactions</button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Achievement Badges</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Unlocked achievements:</p>
+                            <div class="badges-container">
+                                <div class="badge">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="white"/>
+                                    </svg>
+                                </div>
+                                <div class="badge">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 1L15.09 7.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 7.26L12 1Z" fill="white"/>
+                                    </svg>
+                                </div>
+                                <div class="badge badge-locked"></div>
+                                <div class="badge badge-locked"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Subscriptions Page -->
+            <div class="page" id="subscriptions-page">
+                <div class="content-header">
+                    <h1 class="page-title">Subscription Plans</h1>
+                    <div class="btn btn-outline" id="currencySwitcher">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 4C11 3.45 11.45 3 12 3C12.55 3 13 3.45 13 4V5H11V4ZM10 6H14V8H10V6ZM7 7C7 6.45 7.45 6 8 6C8.55 6 9 6.45 9 7V9H7V7ZM15 7C15 6.45 15.45 6 16 6C16.55 6 17 6.45 17 7V9H15V7ZM5 10C4.45 10 4 10.45 4 11C4 11.55 4.45 12 5 12H6V10H5ZM18 10H17V12H18C18.55 12 19 11.55 19 11C19 10.45 18.55 10 18 10ZM7 13H9V15H7V13ZM15 13H17V15H15V13ZM4 15C4 15.55 4.45 16 5 16H6V14H5C4.45 14 4 14.45 4 15ZM19 15C19 14.45 18.55 14 18 14H17V16H18C18.55 16 19 15.55 19 15ZM7 17H9V19H7V17ZM15 17H17V19H15V17ZM11 19V20C11 20.55 11.45 21 12 21C12.55 21 13 20.55 13 20V19H11Z" fill="currentColor"/>
+                        </svg>
+                        USD
+                    </div>
+                </div>
+                
+                <div class="plans-grid">
+                    <div class="plan-card">
+                        <div class="plan-name">Monthly</div>
+                        <div class="plan-price">$14.99</div>
+                        <div class="plan-period">per month</div>
+                        <ul class="plan-features">
+                            <li>Access to all courses</li>
+                            <li>Unlimited quizzes</li>
+                            <li>Basic analytics</li>
+                            <li>Email support</li>
+                        </ul>
+                        <button class="btn btn-outline select-plan" data-plan="monthly">Select Plan</button>
+                    </div>
+                    
+                    <div class="plan-card popular">
+                        <div class="plan-name">Termly</div>
+                        <div class="plan-price">$39.99</div>
+                        <div class="plan-period">per term (3 months)</div>
+                        <ul class="plan-features">
+                            <li>Everything in Monthly</li>
+                            <li>Advanced analytics</li>
+                            <li>Priority support</li>
+                            <li>Offline downloads</li>
+                        </ul>
+                        <button class="btn btn-primary select-plan" data-plan="termly">Select Plan</button>
+                    </div>
+                    
+                    <div class="plan-card">
+                        <div class="plan-name">Yearly</div>
+                        <div class="plan-price">$99.99</div>
+                        <div class="plan-period">per year</div>
+                        <ul class="plan-features">
+                            <li>Everything in Termly</li>
+                            <li>AI tutor access</li>
+                            <li>Certificates</li>
+                            <li>Family sharing (2 users)</li>
+                        </ul>
+                        <button class="btn btn-outline select-plan" data-plan="yearly">Select Plan</button>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-title">Free Trial</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Try StudyBolt Premium free for 14 days. No credit card required.</p>
+                        <div style="margin: 1.5rem 0; text-align: center;">
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">14 days</div>
+                            <div style="color: var(--text-dim);">remaining in your trial</div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">Start Free Trial</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wallet Page -->
+            <div class="page" id="wallet-page">
+                <div class="content-header">
+                    <h1 class="page-title">Wallet & Top-up</h1>
+                    <button class="btn btn-outline" id="setSpendingLimitBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.58 20 4 16.42 4 12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12C20 16.42 16.42 20 12 20Z" fill="currentColor"/>
+                            <path d="M12 7C11.45 7 11 7.45 11 8V12C11 12.55 11.45 13 12 13H16C16.55 13 17 12.55 17 12C17 11.45 16.55 11 16 11H13V8C13 7.45 12.55 7 12 7Z" fill="currentColor"/>
+                        </svg>
+                        Set Spending Limit
+                    </button>
+                </div>
+                
+                <div class="wallet-container">
+                    <h2>Your Wallet Balance</h2>
+                    <div class="wallet-balance" id="walletBalanceDisplay">$45.50</div>
+                    <p style="color: var(--text-dim); margin-bottom: 2rem;">Available for purchases and subscriptions</p>
+                    
+                    <h3 style="margin-bottom: 1rem;">Add Funds to Wallet</h3>
+                    <div class="top-up-form">
+                        <input type="number" class="amount-input" id="topUpAmount" placeholder="Enter amount" min="5" max="500">
+                        <button class="btn btn-primary" id="addFundsBtn">Add Funds</button>
+                    </div>
+                    
+                    <div class="coin">$</div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Cashback Rewards</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Earn 5% cashback as reward points on every wallet spend</p>
+                            <div style="margin: 1rem 0; text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: var(--success);">+125 pts</div>
+                                <div style="color: var(--text-dim);">earned this month</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">In-App Purchase Protection</div>
+                        </div>
+                        <div class="card-content">
+                            <p>PIN required for all purchases</p>
+                            <div style="margin: 1rem 0;">
+                                <button class="btn btn-outline" style="width: 100%;" id="setPinBtn">Set PIN</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rewards Page -->
+            <div class="page" id="rewards-page">
+                <div class="content-header">
+                    <h1 class="page-title">Rewards Store</h1>
+                    <div class="btn btn-outline" id="rewardPointsDisplay">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L4 9.27L8.91 8.26L12 2Z" fill="currentColor"/>
+                        </svg>
+                        <span id="pointsBalance">1,250</span> pts
+                    </div>
+                </div>
+                
+                <div class="rewards-grid">
+                    <div class="reward-card">
+                        <div class="reward-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L13.09 8.26L20 9.27L15 14.14L16.18 21.02L12 17.77L7.82 21.02L9 14.14L4 9.27L10.91 8.26L12 2Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="card-title">Avatar Skin</div>
+                        <div class="reward-cost">500 pts</div>
+                        <div class="card-content">Unlock exclusive avatar customization</div>
+                        <button class="btn btn-outline redeem-btn" data-item="avatar" data-cost="500">Redeem</button>
+                    </div>
+                    
+                    <div class="reward-card">
+                        <div class="reward-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L13.09 8.26L20 9.27L15 14.14L16.18 21.02L12 17.77L7.82 21.02L9 14.14L4 9.27L10.91 8.26L12 2Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="card-title">Dark Theme</div>
+                        <div class="reward-cost">300 pts</div>
+                        <div class="card-content">Access premium dark theme</div>
+                        <button class="btn btn-outline redeem-btn" data-item="theme" data-cost="300">Redeem</button>
+                    </div>
+                    
+                    <div class="reward-card">
+                        <div class="reward-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L13.09 8.26L20 9.27L15 14.14L16.18 21.02L12 17.77L7.82 21.02L9 14.14L4 9.27L10.91 8.26L12 2Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="card-title">Certificate</div>
+                        <div class="reward-cost">800 pts</div>
+                        <div class="card-content">Download premium certificate</div>
+                        <button class="btn btn-outline redeem-btn" data-item="certificate" data-cost="800">Redeem</button>
+                    </div>
+                    
+                    <div class="reward-card">
+                        <div class="reward-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L13.09 8.26L20 9.27L15 14.14L16.18 21.02L12 17.77L7.82 21.02L9 14.14L4 9.27L10.91 8.26L12 2Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="card-title">Quiz Lives</div>
+                        <div class="reward-cost">200 pts</div>
+                        <div class="card-content">Get 5 extra quiz attempts</div>
+                        <button class="btn btn-outline redeem-btn" data-item="lives" data-cost="200">Redeem</button>
+                    </div>
+                </div>
+                
+                <div class="spin-container">
+                    <h2>Daily Reward Spin</h2>
+                    <p style="margin-bottom: 1rem; color: var(--text-dim);">Spin the wheel to win exciting rewards every day!</p>
+                    
+                    <div class="wheel" id="rewardWheel">
+                        <div class="wheel-pointer"></div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="spinBtn" style="margin-top: 2rem;">Spin Now</button>
+                    <p style="margin-top: 1rem; color: var(--text-dim);">Next spin available in: <strong>12 hours</strong></p>
+                </div>
+            </div>
+            
+            <!-- History Page -->
+            <div class="page" id="history-page">
+                <div class="content-header">
+                    <h1 class="page-title">Transaction History</h1>
+                    <div class="btn btn-outline" id="filterHistoryBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 18H14V16H10V18ZM3 6V8H21V6H3ZM6 13H18V11H6V13Z" fill="currentColor"/>
+                        </svg>
+                        Filter
+                    </div>
+                </div>
+                
+                <div class="transaction-list">
+                    <div class="transaction-item">
+                        <div class="transaction-details">
+                            <div>Yearly Subscription Renewal</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);">Oct 15, 2023 • Auto-renew</div>
+                        </div>
+                        <div class="transaction-amount amount-negative">-$99.99</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-details">
+                            <div>Wallet Top-up</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);">Sep 28, 2023 • Credit Card</div>
+                        </div>
+                        <div class="transaction-amount amount-positive">+$50.00</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-details">
+                            <div>Reward Redemption: Avatar Skin</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);">Sep 15, 2023 • Points</div>
+                        </div>
+                        <div class="transaction-amount amount-negative">-500 pts</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-details">
+                            <div>Monthly Subscription</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);">Aug 15, 2023 • Manual</div>
+                        </div>
+                        <div class="transaction-amount amount-negative">-$14.99</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-details">
+                            <div>Daily Spin Reward</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);">Aug 10, 2023 • Bonus</div>
+                        </div>
+                        <div class="transaction-amount amount-positive">+100 pts</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-details">
+                            <div>Referral Bonus</div>
+                            <div style="font-size: 0.8rem; color: var(--text-dim);">Jul 28, 2023 • Emma Johnson</div>
+                        </div>
+                        <div class="transaction-amount amount-positive">+500 pts</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Payment PIN Modal -->
+    <div class="modal" id="pinModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closePinModal">&times;</button>
+            <h2 class="modal-title">Enter PIN to Confirm</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-dim);">Please enter your 4-digit PIN to complete this transaction</p>
+            
+            <div class="pin-input">
+                <input type="password" class="pin-digit" maxlength="1" pattern="[0-9]">
+                <input type="password" class="pin-digit" maxlength="1" pattern="[0-9]">
+                <input type="password" class="pin-digit" maxlength="1" pattern="[0-9]">
+                <input type="password" class="pin-digit" maxlength="1" pattern="[0-9]">
+            </div>
+            
+            <button class="btn btn-primary" id="confirmPinBtn" style="width: 100%; margin-top: 1.5rem;">Confirm Payment</button>
+            <button class="btn btn-outline" id="cancelPinBtn" style="width: 100%; margin-top: 0.5rem;">Cancel</button>
+        </div>
+    </div>
+    
+    <!-- Referral Modal -->
+    <div class="modal" id="referralModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeReferralModal">&times;</button>
+            <h2 class="modal-title">Referral Program</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-dim);">Share your referral code and earn 500 points for each friend who signs up!</p>
+            
+            <div style="text-align: center; margin: 2rem 0;">
+                <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">Your Referral Code</div>
+                <div style="font-size: 2rem; font-weight: 700; color: var(--primary); background: rgba(0, 243, 255, 0.1); padding: 1rem; border-radius: 8px; letter-spacing: 2px;">SB7X9K2</div>
+            </div>
+            
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-outline" style="flex: 1;">Copy Link</button>
+                <button class="btn btn-primary" style="flex: 1;">Share</button>
+            </div>
+            
+            <div style="margin-top: 2rem; text-align: center;">
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--success);">3</div>
+                <div style="color: var(--text-dim);">friends referred</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Payment Methods Modal -->
+    <div class="modal" id="paymentMethodsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closePaymentMethodsModal">&times;</button>
+            <h2 class="modal-title">Payment Methods</h2>
+            
+            <div style="margin: 1.5rem 0;">
+                <div class="transaction-item">
+                    <div class="transaction-details">
+                        <div>Visa •••• 1234</div>
+                        <div style="font-size: 0.8rem; color: var(--text-dim);">Expires 05/2025</div>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Edit</button>
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem; margin-left: 0.5rem;">Remove</button>
+                    </div>
+                </div>
+                
+                <div class="transaction-item">
+                    <div class="transaction-details">
+                        <div>Mastercard •••• 5678</div>
+                        <div style="font-size: 0.8rem; color: var(--text-dim);">Expires 11/2024</div>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Edit</button>
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem; margin-left: 0.5rem;">Remove</button>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%;">Add New Payment Method</button>
+        </div>
+    </div>
+    
+    <script>
+        // Application State
+        const state = {
+            currentPage: 'dashboard',
+            walletBalance: parseFloat(localStorage.getItem('walletBalance')) || 45.50,
+            rewardPoints: parseInt(localStorage.getItem('rewardPoints')) || 1250,
+            subscription: JSON.parse(localStorage.getItem('subscription')) || {
+                plan: 'yearly',
+                status: 'active',
+                expires: '2024-12-15',
+                autoRenew: true,
+                paused: false
+            },
+            transactions: JSON.parse(localStorage.getItem('transactions')) || [
+                { type: 'subscription', description: 'Yearly Subscription Renewal', amount: -99.99, date: '2023-10-15', method: 'Auto-renew' },
+                { type: 'topup', description: 'Wallet Top-up', amount: 50.00, date: '2023-09-28', method: 'Credit Card' },
+                { type: 'reward', description: 'Reward Redemption: Avatar Skin', amount: -500, date: '2023-09-15', method: 'Points' },
+                { type: 'subscription', description: 'Monthly Subscription', amount: -14.99, date: '2023-08-15', method: 'Manual' },
+                { type: 'bonus', description: 'Daily Spin Reward', amount: 100, date: '2023-08-10', method: 'Bonus' },
+                { type: 'referral', description: 'Referral Bonus', amount: 500, date: '2023-07-28', method: 'Emma Johnson' }
+            ],
+            unlockedRewards: JSON.parse(localStorage.getItem('unlockedRewards')) || [],
+            currency: 'USD',
+            currencies: {
+                USD: { symbol: '$', rate: 1 },
+                EUR: { symbol: '€', rate: 0.85 },
+                GBP: { symbol: '£', rate: 0.73 },
+                NGN: { symbol: '₦', rate: 460 }
+            },
+            spendingLimit: parseFloat(localStorage.getItem('spendingLimit')) || 100,
+            pin: localStorage.getItem('paymentPin') || '1234'
+        };
+
+        // Initialize the application
+        function init() {
+            updateUI();
+            setupEventListeners();
+        }
+
+        // Update UI with current state
+        function updateUI() {
+            // Update wallet balance
+            document.getElementById('walletBalance').textContent = `${state.currencies[state.currency].symbol}${state.walletBalance.toFixed(2)}`;
+            document.getElementById('walletBalanceDisplay').textContent = `${state.currencies[state.currency].symbol}${state.walletBalance.toFixed(2)}`;
+            
+            // Update reward points
+            document.getElementById('rewardPoints').textContent = state.rewardPoints.toLocaleString();
+            document.getElementById('pointsBalance').textContent = state.rewardPoints.toLocaleString();
+            
+            // Update subscription status
+            document.getElementById('autoRenewToggle').checked = state.subscription.autoRenew;
+            
+            // Update subscription progress
+            const progressElement = document.getElementById('subscriptionProgress');
+            const expirationDate = new Date(state.subscription.expires);
+            const today = new Date();
+            const totalDays = Math.ceil((expirationDate - new Date(expirationDate.getFullYear(), expirationDate.getMonth() - 12, expirationDate.getDate())) / (1000 * 60 * 60 * 24));
+            const daysUsed = Math.ceil((today - new Date(expirationDate.getFullYear(), expirationDate.getMonth() - 12, expirationDate.getDate())) / (1000 * 60 * 60 * 24));
+            const progress = (daysUsed / totalDays) * 100;
+            progressElement.style.width = `${Math.min(progress, 100)}%`;
+            
+            // Update reward progress
+            const rewardProgress = document.getElementById('rewardProgress');
+            const nextMilestone = 2000;
+            const rewardProgressPercent = (state.rewardPoints / nextMilestone) * 100;
+            rewardProgress.style.width = `${Math.min(rewardProgressPercent, 100)}%`;
+            
+            // Update currency display
+            document.getElementById('currencySwitcher').innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11 4C11 3.45 11.45 3 12 3C12.55 3 13 3.45 13 4V5H11V4ZM10 6H14V8H10V6ZM7 7C7 6.45 7.45 6 8 6C8.55 6 9 6.45 9 7V9H7V7ZM15 7C15 6.45 15.45 6 16 6C16.55 6 17 6.45 17 7V9H15V7ZM5 10C4.45 10 4 10.45 4 11C4 11.55 4.45 12 5 12H6V10H5ZM18 10H17V12H18C18.55 12 19 11.55 19 11C19 10.45 18.55 10 18 10ZM7 13H9V15H7V13ZM15 13H17V15H15V13ZM4 15C4 15.55 4.45 16 5 16H6V14H5C4.45 14 4 14.45 4 15ZM19 15C19 14.45 18.55 14 18 14H17V16H18C18.55 16 19 15.55 19 15ZM7 17H9V19H7V17ZM15 17H17V19H15V17ZM11 19V20C11 20.55 11.45 21 12 21C12.55 21 13 20.55 13 20V19H11Z" fill="currentColor"/>
+                </svg>
+                ${state.currency}
+            `;
+            
+            // Update plan prices based on currency
+            updatePlanPrices();
+        }
+
+        // Update plan prices based on selected currency
+        function updatePlanPrices() {
+            const monthlyPrice = 14.99 * state.currencies[state.currency].rate;
+            const termlyPrice = 39.99 * state.currencies[state.currency].rate;
+            const yearlyPrice = 99.99 * state.currencies[state.currency].rate;
+            
+            document.querySelectorAll('.plan-card .plan-price').forEach((element, index) => {
+                if (index === 0) {
+                    element.textContent = `${state.currencies[state.currency].symbol}${monthlyPrice.toFixed(2)}`;
+                } else if (index === 1) {
+                    element.textContent = `${state.currencies[state.currency].symbol}${termlyPrice.toFixed(2)}`;
+                } else if (index === 2) {
+                    element.textContent = `${state.currencies[state.currency].symbol}${yearlyPrice.toFixed(2)}`;
+                }
+            });
+        }
+
+        // Add funds to wallet
+        function addFunds(amount) {
+            if (amount < 5) {
+                alert('Minimum top-up amount is $5.00');
+                return;
+            }
+            
+            if (amount > 500) {
+                alert('Maximum top-up amount is $500.00');
+                return;
+            }
+            
+            // Show PIN modal for confirmation
+            showPinModal(() => {
+                state.walletBalance += amount;
+                
+                // Add transaction
+                state.transactions.unshift({
+                    type: 'topup',
+                    description: 'Wallet Top-up',
+                    amount: amount,
+                    date: new Date().toISOString().split('T')[0],
+                    method: 'Credit Card'
+                });
+                
+                // Add cashback as reward points (5%)
+                const cashback = Math.floor(amount * 5);
+                state.rewardPoints += cashback;
+                
+                // Add cashback transaction
+                state.transactions.unshift({
+                    type: 'cashback',
+                    description: 'Cashback Reward',
+                    amount: cashback,
+                    date: new Date().toISOString().split('T')[0],
+                    method: 'Bonus'
+                });
+                
+                // Save to localStorage
+                saveState();
+                
+                // Update UI
+                updateUI();
+                
+                // Show success animation
+                showSuccessAnimation();
+                
+                alert(`Successfully added ${state.currencies[state.currency].symbol}${amount.toFixed(2)} to your wallet! You earned ${cashback} reward points.`);
+            });
+        }
+
+        // Redeem reward
+        function redeemReward(item, cost) {
+            if (state.rewardPoints < cost) {
+                alert(`You don't have enough points to redeem this reward. You need ${cost - state.rewardPoints} more points.`);
+                return;
+            }
+            
+            if (state.unlockedRewards.includes(item)) {
+                alert('You have already unlocked this reward!');
+                return;
+            }
+            
+            // Show PIN modal for confirmation
+            showPinModal(() => {
+                state.rewardPoints -= cost;
+                state.unlockedRewards.push(item);
+                
+                // Add transaction
+                state.transactions.unshift({
+                    type: 'reward',
+                    description: `Reward Redemption: ${getRewardName(item)}`,
+                    amount: -cost,
+                    date: new Date().toISOString().split('T')[0],
+                    method: 'Points'
+                });
+                
+                // Save to localStorage
+                saveState();
+                
+                // Update UI
+                updateUI();
+                
+                // Show success animation
+                showSuccessAnimation();
+                
+                alert(`Successfully redeemed ${getRewardName(item)} for ${cost} points!`);
+            });
+        }
+
+        // Get reward name from item key
+        function getRewardName(item) {
+            const rewards = {
+                'avatar': 'Avatar Skin',
+                'theme': 'Dark Theme',
+                'certificate': 'Certificate',
+                'lives': 'Quiz Lives'
+            };
+            
+            return rewards[item] || item;
+        }
+
+        // Spin the reward wheel
+        function spinWheel() {
+            const wheel = document.getElementById('rewardWheel');
+            const spinBtn = document.getElementById('spinBtn');
+            
+            // Disable button during spin
+            spinBtn.disabled = true;
+            
+            // Random rotation (between 1080 and 1440 degrees for multiple full rotations)
+            const degrees = 1080 + Math.floor(Math.random() * 360);
+            
+            // Apply rotation
+            wheel.style.transform = `rotate(${degrees}deg)`;
+            
+            // Calculate prize based on final position
+            setTimeout(() => {
+                const normalizedDegrees = degrees % 360;
+                let prize;
+                
+                if (normalizedDegrees < 60) {
+                    prize = { type: 'points', value: 100 };
+                } else if (normalizedDegrees < 120) {
+                    prize = { type: 'points', value: 50 };
+                } else if (normalizedDegrees < 180) {
+                    prize = { type: 'wallet', value: 5 };
+                } else if (normalizedDegrees < 240) {
+                    prize = { type: 'points', value: 200 };
+                } else if (normalizedDegrees < 300) {
+                    prize = { type: 'wallet', value: 10 };
+                } else {
+                    prize = { type: 'points', value: 150 };
+                }
+                
+                // Apply prize
+                if (prize.type === 'points') {
+                    state.rewardPoints += prize.value;
+                    alert(`Congratulations! You won ${prize.value} reward points!`);
+                } else if (prize.type === 'wallet') {
+                    state.walletBalance += prize.value;
+                    alert(`Congratulations! You won ${state.currencies[state.currency].symbol}${prize.value.toFixed(2)} added to your wallet!`);
+                }
+                
+                // Add transaction
+                state.transactions.unshift({
+                    type: 'bonus',
+                    description: `Daily Spin Reward`,
+                    amount: prize.type === 'points' ? prize.value : prize.value,
+                    date: new Date().toISOString().split('T')[0],
+                    method: 'Bonus'
+                });
+                
+                // Save to localStorage
+                saveState();
+                
+                // Update UI
+                updateUI();
+                
+                // Re-enable button after 5 seconds
+                setTimeout(() => {
+                    spinBtn.disabled = false;
+                }, 5000);
+            }, 3000);
+        }
+
+        // Select subscription plan
+        function selectPlan(plan) {
+            const planPrices = {
+                'monthly': 14.99,
+                'termly': 39.99,
+                'yearly': 99.99
+            };
+            
+            const price = planPrices[plan] * state.currencies[state.currency].rate;
+            
+            if (state.walletBalance < price) {
+                alert(`You don't have enough funds in your wallet to purchase this plan. Please add ${state.currencies[state.currency].symbol}${(price - state.walletBalance).toFixed(2)} to your wallet.`);
+                return;
+            }
+            
+            // Show PIN modal for confirmation
+            showPinModal(() => {
+                state.walletBalance -= price;
+                state.subscription.plan = plan;
+                
+                // Calculate new expiration date
+                const today = new Date();
+                let expires = new Date();
+                
+                if (plan === 'monthly') {
+                    expires.setMonth(today.getMonth() + 1);
+                } else if (plan === 'termly') {
+                    expires.setMonth(today.getMonth() + 3);
+                } else if (plan === 'yearly') {
+                    expires.setFullYear(today.getFullYear() + 1);
+                }
+                
+                state.subscription.expires = expires.toISOString().split('T')[0];
+                
+                // Add transaction
+                state.transactions.unshift({
+                    type: 'subscription',
+                    description: `${plan.charAt(0).toUpperCase() + plan.slice(1)} Subscription`,
+                    amount: -price,
+                    date: new Date().toISOString().split('T')[0],
+                    method: 'Wallet'
+                });
+                
+                // Save to localStorage
+                saveState();
+                
+                // Update UI
+                updateUI();
+                
+                // Show success animation
+                showSuccessAnimation();
+                
+                alert(`Successfully subscribed to the ${plan} plan! Your subscription will expire on ${expires.toDateString()}.`);
+            });
+        }
+
+        // Toggle auto-renew
+        function toggleAutoRenew() {
+            state.subscription.autoRenew = !state.subscription.autoRenew;
+            saveState();
+            updateUI();
+            
+            if (state.subscription.autoRenew) {
+                alert('Auto-renew has been enabled. Your subscription will automatically renew on the expiration date.');
+            } else {
+                alert('Auto-renew has been disabled. You will need to manually renew your subscription.');
+            }
+        }
+
+        // Pause subscription
+        function pauseSubscription() {
+            if (state.subscription.paused) {
+                state.subscription.paused = false;
+                alert('Subscription has been resumed.');
+            } else {
+                state.subscription.paused = true;
+                alert('Subscription has been paused. Your expiration date has been frozen.');
+            }
+            
+            saveState();
+            updateUI();
+        }
+
+        // Show PIN modal
+        function showPinModal(onConfirm) {
+            const modal = document.getElementById('pinModal');
+            const pinDigits = modal.querySelectorAll('.pin-digit');
+            
+            // Clear PIN inputs
+            pinDigits.forEach(digit => {
+                digit.value = '';
+            });
+            
+            // Focus first digit
+            pinDigits[0].focus();
+            
+            // Add event listeners for PIN input
+            pinDigits.forEach((digit, index) => {
+                digit.addEventListener('input', function() {
+                    if (this.value.length === 1) {
+                        if (index < pinDigits.length - 1) {
+                            pinDigits[index + 1].focus();
+                        } else {
+                            // All digits filled, check PIN
+                            const enteredPin = Array.from(pinDigits).map(d => d.value).join('');
+                            if (enteredPin === state.pin) {
+                                modal.classList.remove('active');
+                                onConfirm();
+                            } else {
+                                alert('Incorrect PIN. Please try again.');
+                                pinDigits.forEach(d => d.value = '');
+                                pinDigits[0].focus();
+                            }
+                        }
+                    }
+                });
+                
+                digit.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                        pinDigits[index - 1].focus();
+                    }
+                });
+            });
+            
+            // Show modal
+            modal.classList.add('active');
+        }
+
+        // Show success animation
+        function showSuccessAnimation() {
+            createConfetti();
+            
+            // Add green flash to all cards
+            const cards = document.querySelectorAll('.dashboard-card, .plan-card, .reward-card');
+            cards.forEach(card => {
+                card.style.boxShadow = '0 0 20px rgba(0, 255, 102, 0.7)';
+                setTimeout(() => {
+                    card.style.boxShadow = '';
+                }, 1000);
+            });
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = [var('--primary'), var('--secondary'), var('--accent'), var('--success'), var('--warning')];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.opacity = '1';
+                document.body.appendChild(confetti);
+                
+                // Animate confetti
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+                });
+                
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('walletBalance', state.walletBalance.toString());
+            localStorage.setItem('rewardPoints', state.rewardPoints.toString());
+            localStorage.setItem('subscription', JSON.stringify(state.subscription));
+            localStorage.setItem('transactions', JSON.stringify(state.transactions));
+            localStorage.setItem('unlockedRewards', JSON.stringify(state.unlockedRewards));
+            localStorage.setItem('spendingLimit', state.spendingLimit.toString());
+        }
+
+        // Show a specific page
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the requested page
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            state.currentPage = pageId;
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update active sidebar item
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-page') === pageId) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                });
+            });
+            
+            // Sidebar items
+            document.querySelectorAll('.sidebar-item[data-page]').forEach(item => {
+                item.addEventListener('click', function() {
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                });
+            });
+            
+            // Add funds button
+            document.getElementById('addFundsBtn').addEventListener('click', function() {
+                const amount = parseFloat(document.getElementById('topUpAmount').value);
+                if (isNaN(amount)) {
+                    alert('Please enter a valid amount');
+                    return;
+                }
+                addFunds(amount);
+            });
+            
+            // Redeem reward buttons
+            document.querySelectorAll('.redeem-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const item = this.getAttribute('data-item');
+                    const cost = parseInt(this.getAttribute('data-cost'));
+                    redeemReward(item, cost);
+                });
+            });
+            
+            // Spin wheel button
+            document.getElementById('spinBtn').addEventListener('click', spinWheel);
+            
+            // Select plan buttons
+            document.querySelectorAll('.select-plan').forEach(button => {
+                button.addEventListener('click', function() {
+                    const plan = this.getAttribute('data-plan');
+                    selectPlan(plan);
+                });
+            });
+            
+            // Auto-renew toggle
+            document.getElementById('autoRenewToggle').addEventListener('change', toggleAutoRenew);
+            
+            // Pause subscription button
+            document.getElementById('pauseSubscriptionBtn').addEventListener('click', pauseSubscription);
+            
+            // Renew subscription button
+            document.getElementById('renewSubscriptionBtn').addEventListener('click', function() {
+                selectPlan(state.subscription.plan);
+            });
+            
+            // Currency switcher
+            document.getElementById('currencySwitcher').addEventListener('click', function() {
+                const currencies = Object.keys(state.currencies);
+                const currentIndex = currencies.indexOf(state.currency);
+                const nextIndex = (currentIndex + 1) % currencies.length;
+                state.currency = currencies[nextIndex];
+                updateUI();
+            });
+            
+            // Spin wheel button in sidebar
+            document.getElementById('spinWheelBtn').addEventListener('click', function() {
+                showPage('rewards');
+                setTimeout(() => {
+                    document.getElementById('rewardWheel').scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            });
+            
+            // Referral button
+            document.getElementById('referralBtn').addEventListener('click', function() {
+                document.getElementById('referralModal').classList.add('active');
+            });
+            
+            // Payment methods button
+            document.getElementById('paymentMethodsBtn').addEventListener('click', function() {
+                document.getElementById('paymentMethodsModal').classList.add('active');
+            });
+            
+            // Close modal buttons
+            document.getElementById('closePinModal').addEventListener('click', function() {
+                document.getElementById('pinModal').classList.remove('active');
+            });
+            
+            document.getElementById('closeReferralModal').addEventListener('click', function() {
+                document.getElementById('referralModal').classList.remove('active');
+            });
+            
+            document.getElementById('closePaymentMethodsModal').addEventListener('click', function() {
+                document.getElementById('paymentMethodsModal').classList.remove('active');
+            });
+            
+            document.getElementById('cancelPinBtn').addEventListener('click', function() {
+                document.getElementById('pinModal').classList.remove('active');
+            });
+            
+            // Download invoice button
+            document.getElementById('downloadInvoiceBtn').addEventListener('click', function() {
+                alert('In a real application, this would generate and download a PDF invoice with all transaction details.');
+            });
+            
+            // Set spending limit button
+            document.getElementById('setSpendingLimitBtn').addEventListener('click', function() {
+                const newLimit = prompt('Enter new monthly spending limit:', state.spendingLimit);
+                if (newLimit && !isNaN(newLimit)) {
+                    state.spendingLimit = parseFloat(newLimit);
+                    saveState();
+                    alert(`Spending limit set to ${state.currencies[state.currency].symbol}${state.spendingLimit.toFixed(2)} per month.`);
+                }
+            });
+            
+            // Set PIN button
+            document.getElementById('setPinBtn').addEventListener('click', function() {
+                const newPin = prompt('Enter new 4-digit PIN:');
+                if (newPin && newPin.length === 4 && !isNaN(newPin)) {
+                    state.pin = newPin;
+                    localStorage.setItem('paymentPin', newPin);
+                    alert('PIN updated successfully!');
+                } else {
+                    alert('Please enter a valid 4-digit PIN.');
+                }
+            });
+        }
+
+        // Initialize the app when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
